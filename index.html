@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🕉️ Devanagari Text Processor</title>
+
+<style>
+  :root {
+    --primary: #c19b4a;
+    --bg: #fdfcf9;
+    --accent: #f0e6d2;
+    --text: #2e2b26;
+    --border: #e0d4b4;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: "Noto Sans Devanagari", system-ui, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  header {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 0.3rem;
+  }
+
+  header p {
+    font-size: 1rem;
+    color: #6b5c3a;
+  }
+
+  .container {
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-radius: var(--radius);
+    padding: 2rem;
+    max-width: 900px;
+    width: 90%;
+    margin-bottom: 2rem;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 130px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    font-family: "Noto Sans Devanagari", sans-serif;
+    background: #fffdfa;
+    resize: vertical;
+  }
+
+  button {
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 0.3rem;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background: #b0893f;
+  }
+
+  h2 {
+    border-left: 4px solid var(--primary);
+    padding-left: 0.5rem;
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: #554a2e;
+  }
+
+  pre {
+    background: var(--accent);
+    border-radius: var(--radius);
+    padding: 1rem;
+    font-size: 1.05rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  footer {
+    font-size: 0.85rem;
+    color: #7b6f54;
+    text-align: center;
+    padding-bottom: 1rem;
+  }
+
+  .buttons {
+    text-align: center;
+    margin: 1rem 0;
+  }
+
+  .note {
+    font-size: 0.9rem;
+    color: #6b5c3a;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    .container { padding: 1.2rem; }
+  }
+</style>
+</head>
+
+<body>
+  <header>
+    <h1>🕉️ Devanagari Text Processor</h1>
+    <p>Apply Vedic doubling and phonetic rules to Sanskrit Devanagari text</p>
+  </header>
+
+  <div class="container">
+    <h2>Input Text (Devanagari)</h2>
+    <textarea id="input" placeholder="उदाहरण: सह शीषा पु षः"></textarea>
+
+    <div class="buttons">
+      <button id="runBtn">🔍 Process</button>
+      <button id="clearBtn">🧹 Clear</button>
+      <button id="copyBtn">📋 Copy Output</button>
+    </div>
+
+    <h2>Segmented Letters</h2>
+    <pre id="segOut">—</pre>
+
+    <h2>Processed Output (with Doubling)</h2>
+    <pre id="procOut">—</pre>
+
+    <h2>Rule Explanations</h2>
+    <pre id="explainOut">—</pre>
+
+    <div class="note">
+      Supports Unicode Devanagari (U+0900–U+097F) and implements Taittirīya Prātiśākhya rules.
+    </div>
+  </div>
+
+  <footer>
+    <p>🪶 Built with JavaScript · Inspired by Vedic Phonetics (T.P. 14.x, Vyāsa Śikṣā)</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

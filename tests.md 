@@ -1,0 +1,7 @@
+Input: सह शीषा पु षः
+Expected segmented (from PDF):
+स ्अ  अ स ्र ्अ श ्ई र ्ष ्आ प ्उ र ्उ ष ्अः
+After rules: स ्अ  अ स ्स ्र ्अ श ्ई र ्ष ्आ प ्उ र ्उ ष ्अः
+Explanation:
+- Doubling of स् as per T.P.14.1
+- Doubling prevented for ष् following र् per T.P.14.16
